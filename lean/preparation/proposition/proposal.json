@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, the array has $n$ rows and exactly three columns, with entries in $\\{0,1,2,3,4,5\\}$.",
+      "id": "positive-height-array-domain",
+      "lean_fragment": "def hardinA233124Legal {n : ℕ} (A : Fin n × Fin 3 → Fin 6) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two cells are adjacent if they are consecutive in the same row or in the same column. Adjacent entries $u,v$ must satisfy $u\\ne v$ and $u+v\\ne 5$.",
+      "id": "nearest-neighbour-bonds",
+      "lean_fragment": "  (∀ (i : Fin n) (j : Fin 2), hardinA233124Bond (A (i, j.castSucc)) (A (i, j.succ))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 3),\n    hardinA233124Bond (A (i, j)) (A (⟨i.val + 1, h⟩, j))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The top-left entry is $0$.",
+      "id": "top-left-zero",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order, read the rows from top to bottom and each row from left to right.",
+      "id": "strict-row-major-order",
+      "lean_fragment": "∃ (r : Fin n) (k : Fin 3), (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every occurrence of $2$, $3$, or $4$ must have an earlier $1$",
+      "id": "earlier-one-for-two-three-four",
+      "lean_fragment": "  ∀ (i : Fin n) (j : Fin 3),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n      hardinA233124Prior A i j 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every occurrence of $3$ must also have an earlier $2$.",
+      "id": "earlier-two-for-three",
+      "lean_fragment": "(A (i, j) = 3 → hardinA233124Prior A i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays satisfying the rules below.",
+      "id": "literal-finite-count",
+      "lean_fragment": "noncomputable def hardinA233124Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 6 => hardinA233124Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the arrays satisfying the rules below. Prove that their ordinary generating function satisfies the following identity of formal power series.\n\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{x(3-64x+192x^2)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "id": "positive-height-generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 40 * X + 128 * X ^ 2) *\n    (PowerSeries.mk fun n => (hardinA233124Count n : ℤ)) =\n    X * (3 - 64 * X + 192 * X ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c7ee9995527c17d8d479273096557e8a2ec1e7e",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses the complete rational generating-function identity in integer formal power series after multiplying by the unit denominator. Its coefficients count literal legal arrays at each height.",
+      "credit": "R. H. Hardin defined OEIS A233124 in 2013. Colin Barker conjectured the generating function on 19 March 2018. The later proof is credited to the contributors to the fixed TrureTuring declaration.",
+      "motivation": "A legal strip is a three-column array with local complementary-pair exclusions and a fixed row-major ordering of colours. The ordinary generating function asks for exact counts across all positive heights.",
+      "statement": "Let $a(n)$ count the arrays satisfying the rules below. Prove that their ordinary generating function satisfies the following identity of formal power series.\n\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{x(3-64x+192x^2)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "title": "Barker’s generating-function conjecture for three-column six-colour arrays (OEIS A233124)"
+    },
+    "zh": {
+      "contribution": "Lean 按有限数组的合法性逐一计数，并在整数形式幂级数环中乘去常数项为一的分母，表达原猜想的完整恒等式。",
+      "credit": "R. H. Hardin 于 2013 年定义 OEIS A233124。Colin Barker 于 2018 年 3 月 19 日提出生成函数猜想。后来的形式化证明归功于固定声明的 TrureTuring 贡献者。",
+      "motivation": "三列条带数组同时受到横向和纵向的相邻限制，以及按行优先顺序规定的颜色出现条件。普通生成函数用于描述所有正高度的精确计数。",
+      "statement": "记 $a(n)$ 为满足下列规则的数组数。证明其普通生成函数满足以下形式幂级数恒等式。\n\n$$\n\\sum_{n\\ge 1} a(n)x^n\n=\\frac{x(3-64x+192x^2)}{(1-8x)(1-40x+128x^2)}.\n$$",
+      "title": "巴克关于三列六色数组的生成函数猜想（OEIS A233124）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124634-43AA-barker-a233124-three-column-generating-function",
+  "review_scope": {
+    "boundary_cases": "At height zero the corner cannot exist. At height one the two horizontal bonds still apply and there is no vertical successor. The first cell has no earlier row-major witness.",
+    "correspondence": {
+      "conclusion": "The asserted identity multiplies the series of integer-cast counts by (1 − 8X)(1 − 40X + 128X²) and equates it to X(3 − 64X + 192X²).",
+      "correspondence": "Both factors have constant coefficient one, so their product is invertible. The height-zero count vanishes, making the series exactly the positive-height ordinary generating function.",
+      "definitions": "Fin n × Fin 3 → Fin 6 represents the arrays. Bond tests inequality and exclusion of complementary values, while Prior encodes the strict row-major witness relation.",
+      "hypotheses": "The count requires a zero at the upper-left corner, legal bonds for both axial directions, a prior one for each two, three or four, and a prior two for each three.",
+      "reviewer": "site-review-m_LsgTmbGNrw6JtzNC4O8VwBWk48CQqoanIsfAR7lic",
+      "scope": "The target contains the entire width-three generating-function conjecture. The listed recurrence with initial terms and the positive-height radical formula describe the same series.",
+      "source_statement": "OEIS A233124 NAME and OFFSET define the literal normalized six-colour array count from height one. Barker’s dated G.f. line in FORMULA specifies the ordinary generating function."
+    },
+    "dependencies": "The statement uses Mathlib finite types, finite filtering, natural-number counts and integer formal power series. The candidate proof uses the fixed TrureTuring theorem through a separate legality and count bridge.",
+    "domains": "Heights range over positive integers in OEIS and natural numbers with a zero count at height zero in Lean. Rows and columns use finite indices, colours range from zero to five, and coefficients lie in the integers.",
+    "nonvacuity": "The array (0, 1, 0) is legal at height one. Alternating that row with (1, 0, 1) gives a legal array at every positive height. The source lists three legal arrays at height one.",
+    "preparer": "site-publication-7c7ee9995527c17d8d479273096557e8a2ec1e7e",
+    "reviewer": "site-review-m_LsgTmbGNrw6JtzNC4O8VwBWk48CQqoanIsfAR7lic",
+    "source_sha256": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97",
+    "target_digest": "71fa4427989d658a1fe06463aa66e38b34aeedf23525dc4f141dd7f8262e1d51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A233124, rev. 7, FORMULA (%F), “G.f.” line in Colin Barker’s conjectures dated 19 March 2018. NAME (%N) and OFFSET (%O) define the count and its starting index.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin defined the sequence in 2013. Colin Barker conjectured the generating function in 2018. TrureTuring contributors proved the full formal-series identity in the cited fixed Lean declaration.",
+    "revision": "7c7ee9995527c17d8d479273096557e8a2ec1e7e",
+    "sha256": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97"
+  },
+  "source_digest": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97",
+  "sources": {
+    "README.md": {
+      "sha256": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The cell at (r, k) precedes (i, j) in row-major order if its row is earlier\nor if it is in the same row and its column is earlier. -/\ndef hardinA233124Prior {n : ℕ} (A : Fin n × Fin 3 → Fin 6)\n    (i : Fin n) (j : Fin 3) (d : Fin 6) : Prop :=\n  ∃ (r : Fin n) (k : Fin 3), (r < i ∨ r = i ∧ k < j) ∧ A (r, k) = d\n\n/-- Each occurrence of 2, 3 or 4 needs an earlier 1. Each 3 also needs an earlier 2. -/\ndef hardinA233124Normalized {n : ℕ} (A : Fin n × Fin 3 → Fin 6) : Prop :=\n  ∀ (i : Fin n) (j : Fin 3),\n    ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n      hardinA233124Prior A i j 1) ∧\n    (A (i, j) = 3 → hardinA233124Prior A i j 2)\n\n/-- Adjacent entries differ and cannot be complementary colours. -/\ndef hardinA233124Bond (c d : Fin 6) : Prop :=\n  c ≠ d ∧ c.val + d.val ≠ 5\n\n/-- The top-left cell is zero, and all horizontal and vertical bonds are legal. -/\ndef hardinA233124Legal {n : ℕ} (A : Fin n × Fin 3 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n  (∀ (i : Fin n) (j : Fin 2), hardinA233124Bond (A (i, j.castSucc)) (A (i, j.succ))) ∧\n  (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 3),\n    hardinA233124Bond (A (i, j)) (A (⟨i.val + 1, h⟩, j))) ∧\n  hardinA233124Normalized A\n\n/-- The literal array count. Height zero contributes zero because row zero is absent. -/\nnoncomputable def hardinA233124Count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 6 => hardinA233124Legal A)).card\n\nopen PowerSeries\n\n/-- Barker's generating-function conjecture for OEIS A233124, after clearing the denominator. -/\ndef wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 40 * X + 128 * X ^ 2) *\n    (PowerSeries.mk fun n => (hardinA233124Count n : ℤ)) =\n    X * (3 - 64 * X + 192 * X ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "71fa4427989d658a1fe06463aa66e38b34aeedf23525dc4f141dd7f8262e1d51"
+  },
+  "target_id": "proposition"
+}

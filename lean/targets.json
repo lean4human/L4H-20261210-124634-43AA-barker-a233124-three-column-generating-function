@@ -24,6 +24,30 @@
           "value": "这一公式确定了任意正高度的条带数组数，并给出三阶递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At height zero the corner cannot exist. At height one the two horizontal bonds still apply and there is no vertical successor. The first cell has no earlier row-major witness.",
+        "correspondence": {
+          "conclusion": "The asserted identity multiplies the series of integer-cast counts by (1 − 8X)(1 − 40X + 128X²) and equates it to X(3 − 64X + 192X²).",
+          "correspondence": "Both factors have constant coefficient one, so their product is invertible. The height-zero count vanishes, making the series exactly the positive-height ordinary generating function.",
+          "definitions": "Fin n × Fin 3 → Fin 6 represents the arrays. Bond tests inequality and exclusion of complementary values, while Prior encodes the strict row-major witness relation.",
+          "hypotheses": "The count requires a zero at the upper-left corner, legal bonds for both axial directions, a prior one for each two, three or four, and a prior two for each three.",
+          "reviewer": "site-review-m_LsgTmbGNrw6JtzNC4O8VwBWk48CQqoanIsfAR7lic",
+          "scope": "The target contains the entire width-three generating-function conjecture. The listed recurrence with initial terms and the positive-height radical formula describe the same series.",
+          "source_statement": "OEIS A233124 NAME and OFFSET define the literal normalized six-colour array count from height one. Barker’s dated G.f. line in FORMULA specifies the ordinary generating function."
+        },
+        "dependencies": "The statement uses Mathlib finite types, finite filtering, natural-number counts and integer formal power series. The candidate proof uses the fixed TrureTuring theorem through a separate legality and count bridge.",
+        "domains": "Heights range over positive integers in OEIS and natural numbers with a zero count at height zero in Lean. Rows and columns use finite indices, colours range from zero to five, and coefficients lie in the integers.",
+        "evidence": {
+          "audit_sha256": "974a31c2aa820afe21d484c5128dbea77be15a468bd9dfe30d6b5dd61f2cbf5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1e794b69e643b0ee574bdb6322051eebfcd86c31d1419dae9b311dcbfcde9a0"
+        },
+        "nonvacuity": "The array (0, 1, 0) is legal at height one. Alternating that row with (1, 0, 1) gives a legal array at every positive height. The source lists three legal arrays at height one.",
+        "preparer": "site-publication-7c7ee9995527c17d8d479273096557e8a2ec1e7e",
+        "reviewer": "site-review-m_LsgTmbGNrw6JtzNC4O8VwBWk48CQqoanIsfAR7lic",
+        "source_sha256": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97",
+        "target_digest": "71fa4427989d658a1fe06463aa66e38b34aeedf23525dc4f141dd7f8262e1d51"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "7c7ee9995527c17d8d479273096557e8a2ec1e7e",
         "sha256": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71fa4427989d658a1fe06463aa66e38b34aeedf23525dc4f141dd7f8262e1d51"
     }
   }

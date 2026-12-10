@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one there are three cells. At height zero a function on the empty domain exists, yet its missing top-left cell gives a zero legal count.",
+      "clause": "positive-height-array-domain",
+      "conclusion": "At each positive height the function type gives exactly the arrays of the prescribed dimensions and palette before the legality filter.",
+      "definitions": "The first and second factors Fin n and Fin 3 index rows and columns. Fin 6 is the palette with stored values zero through five.",
+      "dependencies": "The domain uses Mathlib finite types. The top-left condition in hardinA233124Legal supplies the boundary convention at zero.",
+      "hypotheses": "Height is positive in the OEIS statement. The width and palette are fixed by types, and the later top-left condition excludes height zero.",
+      "nonvacuity": "An array with the first row (0, 1, 0) is in the domain and satisfies the legality clauses. Alternating rows (0, 1, 0) and (1, 0, 1) works at every positive height.",
+      "quantifiers": "The source ranges over every integer height at least one and every array of that height. Lean takes a natural height and examines every array with that index type.",
+      "scope_and_credit": "The domain is the width-three square-strip domain in Hardin’s A233124 NAME. The height varies and the width remains three throughout the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no downward bond. At one row the two horizontal bonds still apply. Diagonal and wraparound pairs are outside the source adjacency.",
+      "clause": "nearest-neighbour-bonds",
+      "conclusion": "All and only horizontal and vertical nearest-neighbour pairs are tested. The condition c.val + d.val ≠ 5 is equivalent to excluding the complement 5 minus the first colour.",
+      "definitions": "The horizontal indices castSucc and succ form consecutive columns. The vertical successor is formed from i.val + 1, and Bond uses inequality and the sum of stored values.",
+      "dependencies": "The two edge clauses share hardinA233124Bond at Target lines 17–18. Using Fin.val makes the complement test ordinary natural addition.",
+      "hypotheses": "A bond requires distinct endpoints and a value sum different from five. The vertical bound i.val + 1 < n expresses the existence of the next row.",
+      "nonvacuity": "The horizontal and vertical pairs in the alternating rows (0, 1, 0) and (1, 0, 1) all use the distinct entries zero and one, whose sum is one.",
+      "quantifiers": "For every row the horizontal clause visits both adjacent column pairs. For every row with a successor the vertical clause visits each of the three columns.",
+      "scope_and_credit": "This is Hardin’s horizontal and vertical exclusion in NAME. It fixes the square strip and gives the distinction from the related antidiagonal entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the existential has no row witness. At height one it selects the lone row and retains the first-column condition.",
+      "clause": "top-left-zero",
+      "conclusion": "For a positive height the existential is equivalent to fixing the single cell in row zero and column zero to colour zero.",
+      "definitions": "The unique index with i.val = 0 is the first row whenever the height is positive. Column zero is the first of Fin 3.",
+      "dependencies": "The corner requirement is a conjunct of hardinA233124Legal and therefore controls which arrays enter the filtered count.",
+      "hypotheses": "The distinguished corner must equal zero. Its row existence follows at positive height and is explicitly required by the Lean predicate.",
+      "nonvacuity": "The row (0, 1, 0) supplies a concrete height-one array with the required corner entry and legal bonds.",
+      "quantifiers": "Each array is required to have a row index of value zero whose first-column entry has colour zero.",
+      "scope_and_credit": "The zero corner is explicit in Hardin’s NAME. It also implements the zero-height extension of the sequence beginning at OFFSET 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no predecessor. At the first column of a later row, every column in an earlier row is eligible.",
+      "clause": "strict-row-major-order",
+      "conclusion": "Lean’s predecessor relation gives the strict row-major ordering used for both normalization implications.",
+      "definitions": "The relation r < i ∨ r = i ∧ k < j is strict lexicographic order with row first and column second.",
+      "dependencies": "hardinA233124Prior is used by hardinA233124Normalized for both colour one and colour two witnesses.",
+      "hypotheses": "A witness is accepted exactly when its row is earlier or its row agrees and its column is earlier, and its colour is the requested d.",
+      "nonvacuity": "In the row (0, 1, 2), the middle cell witnesses the earlier one required by the rightmost two.",
+      "quantifiers": "At every queried cell (i, j), the witness may be any cell (r, k) of the same array with the requested value.",
+      "scope_and_credit": "The ordering comes from Hardin’s NAME and is used solely for normalization. The geometric adjacency clauses are separately determined by row and column successors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a trigger colour absent its implication holds at every cell. A trigger at the earliest cell would have no predecessor and would fail the rule.",
+      "clause": "earlier-one-for-two-three-four",
+      "conclusion": "The first normalization conjunct enforces the earlier one for each occurrence of colours two, three and four.",
+      "definitions": "The three equalities form the disjunctive trigger for the first implication. The predicate Prior fixes the witness colour to one.",
+      "dependencies": "The first implication depends on strict row-major Prior, and the normalization is conjoined to the legality predicate in the count.",
+      "hypotheses": "Only an occurrence of a trigger colour requires its witness. Requiring an earlier one at the first occurrence of each present trigger colour has the same effect.",
+      "nonvacuity": "The row (0, 1, 2) activates the condition and satisfies it. The row (0, 1, 0) shows that the trigger colours may be absent.",
+      "quantifiers": "Every row and column is quantified. At each cell with value two, three or four there must exist an earlier cell of value one.",
+      "scope_and_credit": "Hardin’s NAME specifies one before two, three and four. The literal normalized array count permits arrays using only some of the palette.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no three the condition holds throughout the array. A three earlier than the first two violates the condition even if one is already present.",
+      "clause": "earlier-two-for-three",
+      "conclusion": "Lean enforces the additional precedence of two before three, with no existence requirement for colours whose implications have no trigger.",
+      "definitions": "This second implication calls Prior with colour two. It is conjoined with the earlier-one implication for the same cell.",
+      "dependencies": "The second conjunct uses the same hardinA233124Prior as the first, and hardinA233124Legal passes this whole predicate to the count.",
+      "hypotheses": "A three requires both witnesses through the two conjuncts. A witness two itself requires an earlier one under the first conjunct.",
+      "nonvacuity": "The rows (0, 1, 2) and (1, 3, 0) yield a legal height-two example where the three uses the two from the previous row.",
+      "quantifiers": "At each cell of value three there exists a strictly earlier cell of value two. Both row and column range over the whole array.",
+      "scope_and_credit": "The second ordering condition is Hardin’s two-before-three phrase in NAME. Barker’s assertion uses exactly that normalized count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The height-zero count is zero because the empty function fails the corner requirement. This is compatible with the series beginning at height one.",
+      "clause": "literal-finite-count",
+      "conclusion": "At each positive height this cardinality is Hardin’s sequence term a(n). The canonical normalization is already imposed by the filter.",
+      "definitions": "Finset.univ ranges over all such functions, filter keeps exactly the legal arrays, and card counts each retained array once.",
+      "dependencies": "The count uses the finite function type and all the conjuncts of hardinA233124Legal. The series converts each natural count to an integer coefficient.",
+      "hypotheses": "A retained array satisfies the corner condition, both types of bond exclusion, and both row-major normalization requirements.",
+      "nonvacuity": "At height one the first two positions are zero and one, and the third can be zero, two or five, giving the listed first count three.",
+      "quantifiers": "For every natural height Lean forms the count over all functions from the finite product of row and column indices to the finite palette.",
+      "scope_and_credit": "The counting rule belongs to Hardin’s A233124. The title and statement attribute the conjectured series of those counts to Barker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-hand side has zero constant coefficient. On the left the top-left requirement makes the count at zero vanish, and the positive degrees have the source indexing.",
+      "clause": "positive-height-generating-function",
+      "conclusion": "Multiplication by that unit converts Barker’s quotient to the displayed product equality, and multiplication by the inverse recovers the quotient.",
+      "definitions": "PowerSeries.mk packages the integer casts of the finite counts and X is the formal variable. The target multiplies by the two specified denominator factors.",
+      "dependencies": "This proposition uses Mathlib formal power series and the literal count. It requires the source normalization and no prior theorem to state the identity.",
+      "hypotheses": "The count is the legal normalized width-three count. The denominator has constant coefficient one, so it is a unit in the integer formal power series ring.",
+      "nonvacuity": "The numerator starts with 3X and the denominator has constant term one, so the claimed coefficient in degree one is three, matching both the source data and the legal single rows.",
+      "quantifiers": "Equality of formal power series gives equality at every coefficient degree. The count series covers every positive height, with a zero constant coefficient.",
+      "scope_and_credit": "The FORMULA G.f. line is Colin Barker’s 19 March 2018 conjecture for Hardin’s sequence. The supplied proof is a later TrureTuring declaration for the same identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1e794b69e643b0ee574bdb6322051eebfcd86c31d1419dae9b311dcbfcde9a0",
+  "repository": "lean4human/L4H-20261210-124634-43AA-barker-a233124-three-column-generating-function",
+  "reviewer_operation": "site-review-m_LsgTmbGNrw6JtzNC4O8VwBWk48CQqoanIsfAR7lic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the complete generating-function assertion in the dated A233124 FORMULA block. NAME supplies the dimensions, palette, axial bonds, zero corner and both strict row-major rules. OFFSET supplies the positive starting height. Lean gives the empty height count zero, enumerates the same legal arrays and clears a denominator with unit constant coefficient. The English and Chinese publication fields express the same count and series. The accompanying recurrence with its data and the radical formula for positive heights express the coefficients of this same series.",
+  "source_digest": "9fb1872b7a4f4cc167bd269767a2f5ce09ef5f6c22c716d1e168bc1ea6b15c97",
+  "target_id": "proposition"
+}
